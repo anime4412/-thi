@@ -21,7 +21,7 @@
 | 1 | **TV1 (Trưởng nhóm)** | Nguyễn Hữu Dương | `TB02357` | `@anime4412` | `feat/cau1-pom` (PR #1) | **Câu 1** (POM & locator `private`) + **Câu 6** (Khởi tạo repo & merge PR) |
 | 2 | **TV2** | Trương Giang Sơn | `TB02325` | `@giangson2562002-design` | `feat/cau2-3-tests-data` (PR #2) | **Câu 2** (Luồng chi tiết SP & `WebDriverWait`) + **Câu 3** (Config & Data-Driven JSON) |
 | 3 | **TV3** | Đào Quốc Thịnh | `TB02295` | `@daoquocthinh1-create` | `feat/cau4-5-report-ai` (PR #3) | **Câu 4** (Parallel, Log, `.trx`, ảnh lỗi) + **Câu 5** (Thẩm định & bắt lỗi AI) |
-| 4 | **TV4** | Lê Huy Nam | `TB02284` | `@namle` | `ci/cau7-8-actions-docs` (PR #4) | **Câu 7** (GitHub Actions CI) + **Câu 8** (`README.md`, badge & `screenshots/`) |
+| 4 | **TV4** | Lê Huy Nam | `TB02284` | `@lhn6032009-svg` | `ci/cau7-8-actions-docs` (PR #4) | **Câu 7** (GitHub Actions CI) + **Câu 8** (`README.md`, badge & `screenshots/`) |
 
 ---
 
