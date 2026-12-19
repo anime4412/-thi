@@ -1,0 +1,55 @@
+name: Automated Tests CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Check Google Chrome version
+        run: google-chrome --version
+
+      - name: Restore dependencies
+        run: dotnet restore
+
+      - name: Build (Release)
+        run: dotnet build --no-restore --configuration Release
+
+      - name: Run NUnit Tests (Headless)
+        env:
+          HEADLESS: "true"
+          INCLUDE_FAIL_DEMO: "false"
+        run: >
+          dotnet test --no-build --configuration Release
+          --filter "TestCategory!=FailDemo"
+          --logger "trx;LogFileName=test-results.trx"
+          --results-directory ./TestResults
+
+      - name: Upload Test Results & Screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results-and-screenshots
+          path: |
+            TestResults/
+            screenshots/
+          if-no-files-found: warn
+          retention-days: 14
