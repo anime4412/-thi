@@ -1,7 +1,5 @@
 using System.Text.Json;
 using NUnit.Framework;
-using OpenQA.Selenium;
-using OpenQA.Selenium.Chrome;
 using SauceDemo.Exam.De04.Config;
 using SauceDemo.Exam.De04.Pages;
 
@@ -10,48 +8,12 @@ namespace SauceDemo.Exam.De04.Tests;
 /// <summary>
 /// Bộ kiểm thử chi tiết sản phẩm & đối chiếu dữ liệu điều hướng (Câu 2 & Câu 3).
 /// Đã loại bỏ hoàn toàn lệnh chờ cứng và XPath dài; 100% thao tác qua Page Object Model và dữ liệu JSON.
-/// Lưu ý tích hợp PR #3 (TV3): sau khi thêm Tests/BaseTest.cs, đổi sang kế thừa BaseTest,
-/// bỏ Driver/Settings/SetUp/TearDown tạm bên dưới và gắn [Parallelizable(ParallelScope.Fixtures)].
+/// Đã tích hợp PR #3 (TV3): kế thừa BaseTest và bật chạy song song theo class.
 /// </summary>
 [TestFixture]
-public class LegacyProductDetailTests
+[Parallelizable(ParallelScope.Fixtures)]
+public class LegacyProductDetailTests : BaseTest
 {
-    private IWebDriver Driver = null!;
-    private TestSettings Settings = null!;
-
-    [SetUp]
-    public void SetUp()
-    {
-        Settings = TestSettings.Load();
-
-        if (!string.Equals(Settings.Browser, "Chrome", StringComparison.OrdinalIgnoreCase))
-        {
-            throw new NotSupportedException(
-                $"Trình duyệt '{Settings.Browser}' chưa được hỗ trợ. Vui lòng cấu hình Browser = Chrome trong appsettings.json.");
-        }
-
-        var options = new ChromeOptions();
-        if (Settings.Headless)
-        {
-            options.AddArgument("--headless=new");
-        }
-
-        options.AddArgument($"--window-size={Settings.WindowSize}");
-        options.AddArgument("--no-sandbox");
-        options.AddArgument("--disable-dev-shm-usage");
-        options.AddArgument("--incognito");
-        options.AddArgument("--disable-features=PasswordLeakDetection");
-
-        Driver = new ChromeDriver(options);
-    }
-
-    [TearDown]
-    public void TearDown()
-    {
-        Driver?.Quit();
-        Driver?.Dispose();
-    }
-
     public static IEnumerable<TestCaseData> GetProductCases()
     {
         foreach (var item in LoadProductCases())
