@@ -1,0 +1,38 @@
+[
+  {
+    "CaseName": "Detail_Backpack",
+    "ProductName": "Sauce Labs Backpack",
+    "ExpectedPrice": "$29.99",
+    "Slug": "sauce-labs-backpack"
+  },
+  {
+    "CaseName": "Detail_BikeLight",
+    "ProductName": "Sauce Labs Bike Light",
+    "ExpectedPrice": "$9.99",
+    "Slug": "sauce-labs-bike-light"
+  },
+  {
+    "CaseName": "Detail_BoltTShirt",
+    "ProductName": "Sauce Labs Bolt T-Shirt",
+    "ExpectedPrice": "$15.99",
+    "Slug": "sauce-labs-bolt-t-shirt"
+  },
+  {
+    "CaseName": "Detail_FleeceJacket",
+    "ProductName": "Sauce Labs Fleece Jacket",
+    "ExpectedPrice": "$49.99",
+    "Slug": "sauce-labs-fleece-jacket"
+  },
+  {
+    "CaseName": "Detail_Onesie",
+    "ProductName": "Sauce Labs Onesie",
+    "ExpectedPrice": "$7.99",
+    "Slug": "sauce-labs-onesie"
+  },
+  {
+    "CaseName": "Detail_RedTShirt",
+    "ProductName": "Test.allTheThings() T-Shirt (Red)",
+    "ExpectedPrice": "$15.99",
+    "Slug": "test.allthethings()-t-shirt-(red)"
+  }
+]
